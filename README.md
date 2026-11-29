@@ -1,10 +1,11 @@
-# Answer Tune
+# Late Answer
 
-Kept the marimba answer section and added another verse and answer pair so the song runs past a minute.
+Added a quiet bell part through the A and B sections so there is some top, and left the bass, ask and late flute answer as they were.
 
 **Open it:** https://bean-bengal.github.io/answer-tune/
 
 ## Versions
+- **v7** Added a quiet bell part through the A and B sections so there is some top, and left the bass, ask and late flute answer as they were.
 - **v6** Kept the marimba answer section and added another verse and answer pair so the song runs past a minute.
 - **v5** Kept the restless D major tune with the one-bar drop before each chorus. Checked it ran and the drop sat at about -38 dB. Left it as it was.
 - **v4** Lengthened the D dorian tune to about 50 seconds with an extra section, added a high bell part for the missing top, and kept parts from overlapping within a sec
