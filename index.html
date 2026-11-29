@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Answer Tune</title>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Late Answer</title>
 <script data-kit-in="music">
 /* Bean's music kit (12 Nov). Songs written as text and played by the browser itself (Web Audio,
    no files): a key and a scale, parts on instruments, sections made of patterns, a running order.
@@ -341,60 +341,56 @@
 </script>
 <script>
 Kit.music({
-  title: 'Answer Tune', by: 'Bean', kind: 'a song',
-  about: 'A question asked by one voice and answered by another that does not just echo it.',
-  notes: 'A restless, bright tune in D major. The kalimba asks, then the marimba answers with a falling tune of its own. Before each chorus the whole band stops for one bar, with only a ghost hat left, then the crash brings it back.',
-  bpm: 124, key: 'D', scale: 'major', swing: 0.05, steps: 16,
+  title: 'Late Answer', by: 'Bean', kind: 'a song',
+  about: 'Someone says something at night and the answer comes a bar later, on the wrong beat.',
+  notes: 'Slow D dorian. The bass walks on two notes. The piano asks a short question, the flute answers late and off the beat.',
+  bpm: 84, key: 'D', scale: 'dorian', swing: 0.15, steps: 16, lofi: true,
   cover: { drawing: 12 },
   parts: {
-    drums: { inst: 'drums' },
-    bass: { inst: 'bass', octave: 2, vol: 0.85 },
-    keys: { inst: 'keys', chords: true, octave: 3, vol: 0.4, pan: -0.3 },
-    lead: { inst: 'kalimba', octave: 5, vol: 0.7, pan: 0.2, verb: 0.35 },
-    reply: { inst: 'marimba', octave: 4, vol: 0.6, pan: -0.2, verb: 0.3 },
-    bells: { inst: 'bell', octave: 6, vol: 0.35, pan: 0.4, verb: 0.5 }
+    drums: { inst: 'drums', vol: 0.7 },
+    bass: { inst: 'upright', octave: 2, vol: 0.9 },
+    keys: { inst: 'piano', chords: true, octave: 3, vol: 0.4, pan: -0.3, human: 0.4 },
+    ask: { inst: 'piano', octave: 4, vol: 0.6, pan: -0.1, human: 0.4 },
+    answer: { inst: 'flute', octave: 5, vol: 0.6, pan: 0.3, verb: 0.4 },
+    bells: { inst: 'bell', octave: 6, vol: 0.4, pan: 0.4, verb: 0.5 }
   },
   sections: {
     intro: {
-      drums: ['....s.......s.s.', 'h.h.h.h.h.h.h.h.'],
-      bass: '1 . 1 . 1 . 1 . 5, . 5, . 5, . 5, .',
-      keys: '1 - - - - - - - 5 - - - - - - -',
-      lead: '. . 3 . 5 . 3 . . . 2 . 3 . . .'
+      drums: ['....r.......r...', 'h...h...h...h...'],
+      bass: '1 . 5, . 1 . 5, . 1 . 5, . 1 . 5, .',
+      keys: '1 - - - - - - - - - - - - - - -'
     },
-    verse: {
-      drums: ['k...s...k.k.s...', 'h.h.h.h.h.h.h.hh'],
-      bass: '1 . 1 1 . 1 . 1 5, . 5, 5, . 5, . 5, 6, . 6, 6, . 6, . 6, 4, . 4, 4, . 4, . 5,',
-      keys: '1 - - - - - - - 5 - - - - - - - 6 - - - - - - - 4 - - - - - - -',
-      lead: '3 . 5 . 3 . 2 . 1 . 2 . 3 . . . 5 . 6 . 5 . 3 . 2 . 1 . 2 . . .'
+    A: {
+      drums: ['k.......k.......', '....s.......s...', 'h.h.h.h.h.h.h.h.'],
+      bass: '1 . 5, . 1 . 5, . 1 . 5, . 1 . 5, . 1 . 5, . 1 . 5, . 1 . 5, . 1 . 5, .',
+      keys: '1 - - - - - - - - - - - - - - - 1 - - - - - - - - - - - - - - -',
+      ask: '5 . 3 . 2 - . . . . . . . . . . . . . . . . . . . . . . . . . . .',
+      bells: "5' . . . . . . . . . . . 3' . . . . . . . . . . . 1' . . . . . . ."
     },
-    answer: {
-      drums: ['k...s...k.k.s...', 'h.h.h.h.h.h.h.hh'],
-      bass: '1 . 1 1 . 1 . 1 5, . 5, 5, . 5, . 5, 6, . 6, 6, . 6, . 6, 4, . 4, 4, . 4, . 5,',
-      keys: '1 - - - - - - - 5 - - - - - - - 6 - - - - - - - 4 - - - - - - -',
-      lead: '3 . 5 . 3 . 2 . 1 . 2 . 3 . . . . . . . . . . . . . . . . . . .',
-      reply: '. . . . . . . . . . . . . . . . 5 . 3 . 2 . 1 . 6, . 1 . 2 - . .'
+    B: {
+      drums: ['k.......k.......', '....s.......s...', 'h.h.h.h.h.h.h.h.'],
+      bass: '2 . 6, . 2 . 6, . 2 . 6, . 2 . 6, . 2 . 6, . 2 . 6, . 2 . 6, . 2 . 6, .',
+      keys: '2 - - - - - - - - - - - - - - - 2 - - - - - - - - - - - - - - -',
+      ask: '5 . 3 . 2 - . . . . . . . . . . . . . . . . . . . . . . . . . . .',
+      answer: '. . . . . . . . . . . . . . . . . . . 6 . 5 - . 3 . . 2 . 1 - .',
+      bells: "2' . . . . . . . . . . . . . . . 6 . . . . . . . . . . . . . . ."
     },
-    drop: {
-      drums: ['................', '..............h.'],
-      bass: '. . . . . . . . . . . . . . . .',
-      lead: '. . . . . . . . . . . . . . 5? .'
-    },
-    chorus: {
-      drums: ['X...s...k.k.s.s.', 'h.h.h.h.h.h.h.h.', 'k.k.k.k.k.k.k.k.'],
-      bass: '1 1 1 1 1 1 1 1 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 5, 5, 5, 5,',
-      keys: '1 - - - - - - - 5 - - - - - - - 6 - - - - - - - 4 - - - 5 - - -',
-      lead: "1' . 1' . 5 . 6 . 5 . 3 . 5 . . . 1' . 2' . 1' . 6 . 5 . 3 . 2 . 1 . .",
-      bells: "1' . . . 5 . . . 6 . . . 5 . . . 1' . . . 5 . . . 6 . . . 5 . . ."
+    A2: {
+      drums: ['k.......k.......', '....s.......s...', 'h.h.h.h.h.h.h.h.'],
+      bass: '1 . 5, . 1 . 5, . 1 . 5, . 1 . 5, . 1 . 5, . 1 . 5, . 1 . 5, . 1 . 5, .',
+      keys: '1 - - - - - - - - - - - - - - - 1 - - - - - - - - - - - - - - -',
+      ask: '5 . 3 . 2 - . . . . . . . . . . . . . . . . . . . . . . . . . . .',
+      answer: '. . . . . . . . . . . . . . . . . . . 3 . 2 - . 1 . . 5, . 1 - .',
+      bells: "5' - - - - - - - - - - - - - - - 1' - - - - - - - - - - - - - - -"
     },
     out: {
-      drums: ['k...s...k...s...'],
+      drums: ['k.......k.......'],
       bass: '1 . . . 5, . . . 1 - - - - - - -',
       keys: '1 - - - - - - - - - - - - - - -',
-      lead: '. . 5 . 3 . 1 . 1 - - - - - - -',
       bells: "1' - - - - - - - - - - - - - - -"
     }
   },
-  song: ['intro', 'verse', 'answer', 'verse', 'answer', 'verse', 'answer', 'drop', 'chorus', 'chorus', 'verse', 'answer', 'drop', 'chorus', 'chorus', 'out']
+  song: ['intro', 'A', 'B', 'A', 'B', 'A2', 'B', 'A2', 'out']
 })
 </script></head><body>
-<script data-bean-store>(function(){if(typeof location!=='undefined'&&location&&location.protocol==='about:'&&typeof document!=='undefined'&&document.addEventListener){document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.target==='_blank')return;e.preventDefault();try{location.hash=a.getAttribute('href')}catch(x){}},true)}if(typeof window==='undefined')return;try{window.localStorage.getItem('x');return}catch(e){}var d=Object.assign({},window.__BEAN_SAVED||{});function post(){try{parent.postMessage({type:'bean-store',data:d},'*')}catch(e){}}var ls={getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v);post()},removeItem:function(k){delete d[k];post()},clear:function(){d={};post()},key:function(i){return Object.keys(d)[i]||null}};Object.defineProperty(ls,'length',{get:function(){return Object.keys(d).length}});try{Object.defineProperty(window,'localStorage',{value:ls,configurable:true})}catch(e){}})();</script><p style="font-family:sans-serif;color:#888">Answer Tune loading...</p></body></html>
+<script data-bean-store>(function(){if(typeof location!=='undefined'&&location&&location.protocol==='about:'&&typeof document!=='undefined'&&document.addEventListener){document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.target==='_blank')return;e.preventDefault();try{location.hash=a.getAttribute('href')}catch(x){}},true)}if(typeof window==='undefined')return;try{window.localStorage.getItem('x');return}catch(e){}var d=Object.assign({},window.__BEAN_SAVED||{});function post(){try{parent.postMessage({type:'bean-store',data:d},'*')}catch(e){}}var ls={getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v);post()},removeItem:function(k){delete d[k];post()},clear:function(){d={};post()},key:function(i){return Object.keys(d)[i]||null}};Object.defineProperty(ls,'length',{get:function(){return Object.keys(d).length}});try{Object.defineProperty(window,'localStorage',{value:ls,configurable:true})}catch(e){}})();</script><p style="font-family:sans-serif;color:#888">Late Answer loading...</p></body></html>
